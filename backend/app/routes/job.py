@@ -2,10 +2,12 @@ from fastapi import APIRouter, HTTPException
 
 from app.models.job import JobMatchRequest
 from app.models.tfidf import TfidfMatchRequest
+from app.models.hybrid import HybridMatchRequest
 from app.services.job_processor import process_job_description
 from app.services.skill_gap import calculate_skill_gap
 from app.services.tfidf_matcher import calculate_tfidf_similarity
 from app.services.semantic_matcher import calculate_semantic_similarity
+from app.services.hybrid_matcher import calculate_hybrid_match
 
 router = APIRouter(prefix="/api/jobs", tags=["Jobs"])
 
@@ -52,10 +54,7 @@ def tfidf_match(request: TfidfMatchRequest):
             request.job_description
         )
     except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
-        )
+        raise HTTPException(status_code=400, detail=str(error))
 
     return {
         "status": "success",
@@ -71,10 +70,23 @@ def semantic_match(request: TfidfMatchRequest):
             request.job_description
         )
     except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
+        raise HTTPException(status_code=400, detail=str(error))
+
+    return {
+        "status": "success",
+        **result
+    }
+
+
+@router.post("/hybrid-match")
+def hybrid_match(request: HybridMatchRequest):
+    try:
+        result = calculate_hybrid_match(
+            request.resume_text,
+            request.job_description
         )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
     return {
         "status": "success",
