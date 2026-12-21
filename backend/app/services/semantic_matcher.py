@@ -1,7 +1,12 @@
+from functools import lru_cache
+
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+
+@lru_cache(maxsize=1)
+def get_model():
+    return SentenceTransformer("all-MiniLM-L6-v2")
 
 
 def calculate_semantic_similarity(
@@ -10,6 +15,8 @@ def calculate_semantic_similarity(
 ) -> dict:
     if not resume_text.strip() or not job_description.strip():
         raise ValueError("Resume and job description cannot be empty")
+
+    model = get_model()
 
     embeddings = model.encode(
         [resume_text, job_description],
