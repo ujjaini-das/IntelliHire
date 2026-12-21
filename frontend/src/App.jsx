@@ -3,6 +3,8 @@ import ResumeUpload from './ResumeUpload'
 import './App.css'
 import './Upload.css'
 
+const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
 function App() {
   const [resume, setResume] = useState('')
   const [job, setJob] = useState('')
@@ -21,7 +23,7 @@ function App() {
     setResult(null)
 
     try {
-      const response = await fetch('/api/jobs/hybrid-match', {
+      const response = await fetch(`${apiUrl}/api/jobs/hybrid-match`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

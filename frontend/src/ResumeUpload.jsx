@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
 function ResumeUpload({ onExtracted, disabled }) {
   const [uploading, setUploading] = useState(false)
   const [message, setMessage] = useState('')
@@ -25,7 +27,7 @@ function ResumeUpload({ onExtracted, disabled }) {
     setUploading(true)
 
     try {
-      const response = await fetch('/api/resumes/parse', {
+      const response = await fetch(`${apiUrl}/api/resumes/parse`, {
         method: 'POST',
         body: formData
       })
