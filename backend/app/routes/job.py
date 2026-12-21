@@ -1,8 +1,10 @@
 from fastapi import APIRouter, HTTPException
 
 from app.models.job import JobMatchRequest
+from app.models.tfidf import TfidfMatchRequest
 from app.services.job_processor import process_job_description
 from app.services.skill_gap import calculate_skill_gap
+from app.services.tfidf_matcher import calculate_tfidf_similarity
 
 router = APIRouter(prefix="/api/jobs", tags=["Jobs"])
 
@@ -38,4 +40,23 @@ def match_job(request: JobMatchRequest):
         "status": "success",
         "required_skills": job["required_skills"],
         **gap
+    }
+
+
+@router.post("/tfidf-match")
+def tfidf_match(request: TfidfMatchRequest):
+    try:
+        result = calculate_tfidf_similarity(
+            request.resume_text,
+            request.job_description
+        )
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    return {
+        "status": "success",
+        **result
     }
