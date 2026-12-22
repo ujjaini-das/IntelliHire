@@ -1,20 +1,80 @@
 import re
 
-from app.services.skills import SKILLS
+SKILL_ALIASES = {
+    "Python": ["python"],
+    "Java": ["java"],
+    "JavaScript": ["javascript", "js"],
+    "TypeScript": ["typescript"],
+    "C++": ["c++"],
+    "C#": ["c#"],
+    "R": ["r"],
+    "SQL": ["sql"],
+    "MySQL": ["mysql"],
+    "PostgreSQL": ["postgresql", "postgres"],
+    "MongoDB": ["mongodb", "mongo db"],
+    "Redis": ["redis"],
+    "React": ["react", "react.js", "reactjs"],
+    "Node.js": ["node.js", "nodejs", "node js"],
+    "Express.js": ["express.js", "expressjs"],
+    "FastAPI": ["fastapi"],
+    "Django": ["django"],
+    "Flask": ["flask"],
+    "REST API": ["rest api", "rest apis", "restful api", "restful apis"],
+    "Machine Learning": ["machine learning", "ml"],
+    "Deep Learning": ["deep learning"],
+    "Natural Language Processing": ["natural language processing", "nlp"],
+    "Computer Vision": ["computer vision"],
+    "Data Analysis": ["data analysis", "data analytics"],
+    "Data Science": ["data science"],
+    "pandas": ["pandas"],
+    "NumPy": ["numpy"],
+    "scikit-learn": ["scikit-learn", "scikit learn", "sklearn"],
+    "PyTorch": ["pytorch"],
+    "TensorFlow": ["tensorflow"],
+    "Keras": ["keras"],
+    "Hugging Face": ["hugging face", "huggingface"],
+    "Transformers": ["transformers"],
+    "LLM": ["llm", "llms", "large language models"],
+    "MLOps": ["mlops"],
+    "Docker": ["docker"],
+    "Kubernetes": ["kubernetes", "k8s"],
+    "AWS": ["aws", "amazon web services"],
+    "Azure": ["azure", "microsoft azure"],
+    "GCP": ["gcp", "google cloud"],
+    "Git": ["git"],
+    "Linux": ["linux"],
+    "Apache Spark": ["apache spark", "pyspark"],
+    "Kafka": ["kafka", "apache kafka"],
+    "Power BI": ["power bi"],
+    "Tableau": ["tableau"],
+    "Excel": ["excel"],
+    "HTML": ["html"],
+    "CSS": ["css"],
+    "Tailwind CSS": ["tailwind css", "tailwind"],
+    "GraphQL": ["graphql"],
+    "System Design": ["system design"],
+    "Data Structures": ["data structures"],
+    "Algorithms": ["algorithms"]
+}
+
+SKILL_PATTERNS = {
+    skill: [
+        re.compile(
+            r"(?<![\w+#])" + re.escape(alias) + r"(?![\w+#])",
+            re.IGNORECASE
+        )
+        for alias in aliases
+    ]
+    for skill, aliases in SKILL_ALIASES.items()
+}
 
 
 def extract_skills(text: str) -> list[str]:
     if not text or not text.strip():
         return []
 
-    found_skills = []
-
-    for skill, aliases in SKILLS.items():
-        for alias in aliases:
-            pattern = rf"(?<![\w+#]){re.escape(alias)}(?![\w+#])"
-
-            if re.search(pattern, text, re.IGNORECASE):
-                found_skills.append(skill)
-                break
-
-    return sorted(found_skills)
+    return sorted(
+        skill
+        for skill, patterns in SKILL_PATTERNS.items()
+        if any(pattern.search(text) for pattern in patterns)
+    )
