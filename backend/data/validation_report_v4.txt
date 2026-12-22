@@ -1,0 +1,21 @@
+V4 Validation Results
+Training rows: 252
+Validation rows: 36
+Accuracy: 0.9444
+Macro F1: 0.9441
+
+Confusion matrix:
+[[12  0  0]
+ [ 0 10  2]
+ [ 0  0 12]]
+
+Classification report:
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      1.00      1.00        12
+Partial Match       1.00      0.83      0.91        12
+ Strong Match       0.86      1.00      0.92        12
+
+     accuracy                           0.94        36
+    macro avg       0.95      0.94      0.94        36
+ weighted avg       0.95      0.94      0.94        36

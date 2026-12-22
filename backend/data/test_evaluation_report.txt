@@ -1,0 +1,20 @@
+Hybrid V3 - Final Test Evaluation
+Test records: 72
+Accuracy: 0.8472
+Macro F1: 0.8455
+
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.96      1.00      0.98        24
+           1       0.74      0.83      0.78        24
+           2       0.85      0.71      0.77        24
+
+    accuracy                           0.85        72
+   macro avg       0.85      0.85      0.85        72
+weighted avg       0.85      0.85      0.85        72
+
+Confusion matrix:
+[[24  0  0]
+ [ 1 20  3]
+ [ 0  7 17]]

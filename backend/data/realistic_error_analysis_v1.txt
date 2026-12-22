@@ -1,0 +1,67 @@
+IntelliHire Realistic Error Analysis
+=============================================
+Total examples: 24
+
+Baseline error summary
+-----------------------------------
+Incorrect predictions: 6
+Overestimated matches: 6
+Underestimated matches: 0
+False strong matches: 0
+
+Incorrect predictions by role:
+role
+Data Analyst                 2
+Frontend Developer           1
+Machine Learning Engineer    2
+Python Backend Developer     1
+
+V3 error summary
+-----------------------------------
+Incorrect predictions: 12
+Overestimated matches: 11
+Underestimated matches: 1
+False strong matches: 6
+
+Incorrect predictions by role:
+role
+Data Analyst                 4
+Frontend Developer           4
+Machine Learning Engineer    1
+Python Backend Developer     3
+
+V5 error summary
+-----------------------------------
+Incorrect predictions: 12
+Overestimated matches: 12
+Underestimated matches: 0
+False strong matches: 8
+
+Incorrect predictions by role:
+role
+Data Analyst                 2
+Frontend Developer           3
+Machine Learning Engineer    4
+Python Backend Developer     3
+
+V5 weak-to-strong errors
+=============================================
+Count: 2
+
+ID: RV1-01-04
+Role: Python Backend Developer
+Resume: Python developer with 3 years of experience in Python and SQL. Has not worked on REST APIs or FastAPI.
+Job: We are hiring a Python backend developer with at least 2 years of backend experience. Python, FastAPI and SQL are required. REST API development is critical. Docker is preferred.
+Skill coverage: 0.8000
+Expected: Weak Match
+Predicted: Strong Match
+Reason: Missing critical REST API experience
+
+ID: RV1-02-04
+Role: Machine Learning Engineer
+Resume: Data scientist with 2 years of experience in Python, scikit-learn and model evaluation. Has never deployed a machine learning model.
+Job: Seeking a machine learning engineer with 2 years of applied ML experience. Python, scikit-learn and model evaluation are required. Model deployment is critical. PyTorch is preferred.
+Skill coverage: 0.8000
+Expected: Weak Match
+Predicted: Strong Match
+Reason: Missing critical model deployment experience

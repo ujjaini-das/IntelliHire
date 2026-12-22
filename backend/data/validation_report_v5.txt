@@ -1,0 +1,24 @@
+IntelliHire V5 Validation Report
+================================
+
+Training examples: 252
+Validation examples: 36
+Features: ['semantic_similarity', 'token_overlap', 'skill_coverage', 'matched_skill_count', 'missing_skill_count', 'job_skill_count']
+
+Accuracy: 1.0000
+Macro F1: 1.0000
+
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      1.00      1.00        12
+Partial Match       1.00      1.00      1.00        12
+ Strong Match       1.00      1.00      1.00        12
+
+     accuracy                           1.00        36
+    macro avg       1.00      1.00      1.00        36
+ weighted avg       1.00      1.00      1.00        36
+
+Confusion Matrix:
+[[12  0  0]
+ [ 0 12  0]
+ [ 0  0 12]]

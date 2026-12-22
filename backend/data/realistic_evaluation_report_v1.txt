@@ -1,0 +1,86 @@
+IntelliHire Realistic Challenge Evaluation V1
+Examples: 24
+Roles: 4
+Dataset: Synthetic challenge set
+
+Rule-based baseline
+========================================
+Accuracy: 0.7500
+Macro F1: 0.7091
+
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      0.25      0.40         8
+Partial Match       0.57      1.00      0.73         8
+ Strong Match       1.00      1.00      1.00         8
+
+     accuracy                           0.75        24
+    macro avg       0.86      0.75      0.71        24
+ weighted avg       0.86      0.75      0.71        24
+
+Confusion Matrix:
+[[2 6 0]
+ [0 8 0]
+ [0 0 8]]
+
+V3 hybrid classifier
+========================================
+Accuracy: 0.5000
+Macro F1: 0.4732
+
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      0.25      0.40         8
+Partial Match       0.33      0.38      0.35         8
+ Strong Match       0.54      0.88      0.67         8
+
+     accuracy                           0.50        24
+    macro avg       0.62      0.50      0.47        24
+ weighted avg       0.62      0.50      0.47        24
+
+Confusion Matrix:
+[[2 5 1]
+ [0 3 5]
+ [0 1 7]]
+
+V5 hybrid classifier
+========================================
+Accuracy: 0.5000
+Macro F1: 0.4508
+
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      0.25      0.40         8
+Partial Match       0.33      0.25      0.29         8
+ Strong Match       0.50      1.00      0.67         8
+
+     accuracy                           0.50        24
+    macro avg       0.61      0.50      0.45        24
+ weighted avg       0.61      0.50      0.45        24
+
+Confusion Matrix:
+[[2 4 2]
+ [0 2 6]
+ [0 0 8]]
+
+Model disagreements: 13
+Examples with any incorrect prediction: 16
+
+Incorrect predictions:
+       id                      role  label  baseline_prediction  v3_prediction  v5_prediction                                           label_reason
+RV1-01-02  Python Backend Developer      1                    1              1              2 Required skills present but experience is insufficient
+RV1-01-04  Python Backend Developer      0                    1              1              2                   Missing critical REST API experience
+RV1-01-05  Python Backend Developer      2                    2              1              2                      Only an optional skill is missing
+RV1-01-06  Python Backend Developer      1                    1              2              2     Relevant experience but missing required framework
+RV1-02-02 Machine Learning Engineer      1                    1              1              2    Relevant skills but limited professional experience
+RV1-02-03 Machine Learning Engineer      0                    1              0              1                      Unrelated professional background
+RV1-02-04 Machine Learning Engineer      0                    1              2              2           Missing critical model deployment experience
+RV1-02-06 Machine Learning Engineer      1                    1              1              2            Relevant skills but insufficient experience
+RV1-03-02        Frontend Developer      1                    1              2              2                   Insufficient professional experience
+RV1-03-03        Frontend Developer      0                    1              1              1            Unrelated experience and no critical skills
+RV1-03-05        Frontend Developer      1                    1              2              2         Relevant experience but missing required React
+RV1-03-06        Frontend Developer      0                    0              1              0             Missing critical implementation experience
+RV1-04-02              Data Analyst      1                    1              2              1                  Relevant experience below the minimum
+RV1-04-03              Data Analyst      0                    1              1              1       Unrelated background and missing critical skills
+RV1-04-05              Data Analyst      1                    1              2              1                     Missing a required technical skill
+RV1-04-06              Data Analyst      0                    1              1              1          Missing critical business analysis experience
