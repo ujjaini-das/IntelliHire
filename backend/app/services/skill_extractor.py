@@ -1,3 +1,4 @@
+
 import re
 
 SKILL_ALIASES = {
@@ -43,7 +44,7 @@ SKILL_ALIASES = {
     "GCP": ["gcp", "google cloud"],
     "Git": ["git"],
     "Linux": ["linux"],
-    "Apache Spark": ["apache spark", "pyspark"],
+    "Apache Spark": ["apache spark", "pyspark", "spark"],
     "Kafka": ["kafka", "apache kafka"],
     "Power BI": ["power bi"],
     "Tableau": ["tableau"],
@@ -54,7 +55,18 @@ SKILL_ALIASES = {
     "GraphQL": ["graphql"],
     "System Design": ["system design"],
     "Data Structures": ["data structures"],
-    "Algorithms": ["algorithms"]
+    "Algorithms": ["algorithms"],
+    "Kotlin": ["kotlin"],
+    "Android": ["android"],
+    "Firebase": ["firebase"],
+    "Figma": ["figma"],
+    "Prototyping": ["prototyping", "prototype design"],
+    "Usability Testing": ["usability testing", "usability tests"],
+    "Spring Boot": ["spring boot", "springboot"],
+    "Model Evaluation": ["model evaluation"],
+    "Selenium": ["selenium", "selenium webdriver"],
+    "pytest": ["pytest"],
+    "Airflow": ["airflow", "apache airflow"]
 }
 
 SKILL_PATTERNS = {
