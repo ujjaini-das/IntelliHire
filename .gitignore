@@ -8,3 +8,8 @@ dist/
 uploads/
 .pytest_cache/
 .vscode/
+*.pyo
+.coverage
+htmlcov/
+*.log
+.DS_Store
