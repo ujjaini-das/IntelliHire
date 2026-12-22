@@ -5,11 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.resume import router as resume_router
 from app.routes.job import router as job_router
+from app.routes.prediction import router as prediction_router
 
 app = FastAPI(
     title="IntelliHire API",
     description="AI-powered Resume Intelligence and Job Matching Platform",
-    version="1.0.0"
+    version="1.1.0"
 )
 
 allowed_origins = [
@@ -32,6 +33,7 @@ app.add_middleware(
 
 app.include_router(resume_router)
 app.include_router(job_router)
+app.include_router(prediction_router)
 
 
 @app.get("/")

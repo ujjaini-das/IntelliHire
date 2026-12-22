@@ -7,3 +7,4 @@ pymupdf==2.3
 scikit-learn==1.10.0
 torch==2.16.0+cpu
 sentence-transformers==6.3.0
+pandas==3.1.2
