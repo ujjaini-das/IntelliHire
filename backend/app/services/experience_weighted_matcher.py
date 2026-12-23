@@ -1,15 +1,27 @@
+
 from app.services.experience_aware_extractor import (
     extract_experience_aware_skills,
 )
 from app.services.skill_extractor import extract_skills
 
 
-def calculate_weighted_skill_match(resume_text, job_description):
-    required_skills = extract_skills(
-        job_description
-    ) if isinstance(job_description, str) else []
+def calculate_weighted_skill_match(
+    resume_text,
+    job_description,
+    required_skills=None,
+):
+    if required_skills is None:
+        skills = (
+            extract_skills(job_description)
+            if isinstance(job_description, str)
+            else []
+        )
+    else:
+        skills = sorted(set(required_skills))
 
-    experience = extract_experience_aware_skills(resume_text)
+    experience = extract_experience_aware_skills(
+        resume_text if isinstance(resume_text, str) else ""
+    )
 
     matched_skills = []
     missing_skills = []
@@ -20,7 +32,7 @@ def calculate_weighted_skill_match(resume_text, job_description):
 
     total_weight = 0.0
 
-    for skill in required_skills:
+    for skill in skills:
         evidence = experience.get(skill)
 
         if evidence is None:
@@ -53,15 +65,16 @@ def calculate_weighted_skill_match(resume_text, job_description):
             "weight": weight,
         }
 
-    required_count = len(required_skills)
+    required_count = len(skills)
 
     weighted_coverage = (
         total_weight / required_count
-        if required_count else 0.0
+        if required_count
+        else 0.0
     )
 
     return {
-        "required_skills": required_skills,
+        "required_skills": skills,
         "required_skill_count": required_count,
         "matched_skills": matched_skills,
         "missing_skills": missing_skills,

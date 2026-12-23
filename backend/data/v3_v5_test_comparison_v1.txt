@@ -1,0 +1,70 @@
+IntelliHire V3 vs V5 Held-Out Test Evaluation
+=============================================
+
+Dataset: resume_job_pairs.csv
+Evaluation split: test
+Test records: 72
+Test roles: ['analytics', 'backend']
+Class distribution: {0: 24, 1: 24, 2: 24}
+
+Both models were evaluated on the same test records.
+Neither model was retrained during this evaluation.
+
+Hybrid V3
+---------
+Accuracy: 0.8472
+Macro F1: 0.8455
+
+Classification Report:
+               precision    recall  f1-score   support
+
+   Weak Match       0.96      1.00      0.98        24
+Partial Match       0.74      0.83      0.78        24
+ Strong Match       0.85      0.71      0.77        24
+
+     accuracy                           0.85        72
+    macro avg       0.85      0.85      0.85        72
+ weighted avg       0.85      0.85      0.85        72
+
+Confusion Matrix:
+[[24  0  0]
+ [ 1 20  3]
+ [ 0  7 17]]
+
+Hybrid V5
+---------
+Accuracy: 1.0000
+Macro F1: 1.0000
+
+Classification Report:
+               precision    recall  f1-score   support
+
+   Weak Match       1.00      1.00      1.00        24
+Partial Match       1.00      1.00      1.00        24
+ Strong Match       1.00      1.00      1.00        24
+
+     accuracy                           1.00        72
+    macro avg       1.00      1.00      1.00        72
+ weighted avg       1.00      1.00      1.00        72
+
+Confusion Matrix:
+[[24  0  0]
+ [ 0 24  0]
+ [ 0  0 24]]
+
+Direct Comparison
+-----------------
+V3 accuracy: 0.8472
+V5 accuracy: 1.0000
+Accuracy difference (V5 - V3): +0.1528
+V3 macro F1: 0.8455
+V5 macro F1: 1.0000
+Macro F1 difference (V5 - V3): +0.1545
+
+V3 correct: 61
+V5 correct: 72
+Both correct: 61
+Both wrong: 0
+Models disagree: 11
+
+Note: This is a held-out synthetic benchmark. It does not establish real-world hiring performance.

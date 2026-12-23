@@ -27,6 +27,14 @@ SKILL_ALIASES = {
     "Computer Vision": ["computer vision"],
     "Data Analysis": ["data analysis", "data analytics"],
     "Data Science": ["data science"],
+    "Business Analysis": [
+        "business analysis",
+        "business data analysis",
+        "analyzing business data",
+        "analyzing business requirements",
+        "analyzed business data",
+        "analyzed business requirements",
+    ],
     "pandas": ["pandas"],
     "NumPy": ["numpy"],
     "scikit-learn": ["scikit-learn", "scikit learn", "sklearn"],
@@ -37,6 +45,18 @@ SKILL_ALIASES = {
     "Transformers": ["transformers"],
     "LLM": ["llm", "llms", "large language models"],
     "MLOps": ["mlops"],
+    "Model Deployment": [
+        "model deployment",
+        "model deployments",
+        "deployment of models",
+        "deploying models",
+        "deployed models",
+        "deploy models",
+        "deploying a model",
+        "deployed a model",
+        "deploying a machine learning model",
+        "deployed a machine learning model",
+    ],
     "Docker": ["docker"],
     "Kubernetes": ["kubernetes", "k8s"],
     "AWS": ["aws", "amazon web services"],
@@ -52,6 +72,13 @@ SKILL_ALIASES = {
     "HTML": ["html"],
     "CSS": ["css"],
     "Tailwind CSS": ["tailwind css", "tailwind"],
+    "Web Interface Implementation": [
+        "web interface implementation",
+        "interactive web interfaces",
+        "building web interfaces",
+        "developing web interfaces",
+        "web interfaces",
+    ],
     "GraphQL": ["graphql"],
     "System Design": ["system design"],
     "Data Structures": ["data structures"],
@@ -66,14 +93,14 @@ SKILL_ALIASES = {
     "Model Evaluation": ["model evaluation"],
     "Selenium": ["selenium", "selenium webdriver"],
     "pytest": ["pytest"],
-    "Airflow": ["airflow", "apache airflow"]
+    "Airflow": ["airflow", "apache airflow"],
 }
 
 SKILL_PATTERNS = {
     skill: [
         re.compile(
             r"(?<![\w+#])" + re.escape(alias) + r"(?![\w+#])",
-            re.IGNORECASE
+            re.IGNORECASE,
         )
         for alias in aliases
     ]
@@ -82,7 +109,7 @@ SKILL_PATTERNS = {
 
 
 def extract_skills(text: str) -> list[str]:
-    if not text or not text.strip():
+    if not isinstance(text, str) or not text.strip():
         return []
 
     return sorted(

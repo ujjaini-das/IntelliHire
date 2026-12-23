@@ -1,0 +1,36 @@
+IntelliHire Experience Feature Evaluation V1
+=======================================================
+Examples: 24
+Roles: 4
+
+Mean features by match class:
+                     weighted_skill_coverage  required_skill_coverage  preferred_skill_coverage  negated_skill_count  learning_skill_count  conflicting_skill_count  skill_evidence_gap  experience_years_required  resume_experience_years  experience_years_gap  critical_requirement_count  critical_requirement_coverage
+label label_name                                                                                                                                                                                                                                                                                                            
+0     Weak Match                      0.2419                   0.3750                     0.125                0.500                   0.0                      0.0              0.1331                       1.75                   1.3750                0.8750                         1.0                         0.1875
+1     Partial Match                   0.6493                   0.7833                     0.000                0.375                   0.0                      0.0              0.1341                       1.75                   0.8338                1.0412                         1.0                         0.4062
+2     Strong Match                    0.9362                   1.0000                     0.625                0.000                   0.0                      0.0              0.0638                       1.75                   2.8750                0.0000                         1.0                         0.9250
+
+Feature distributions:
+       weighted_skill_coverage  required_skill_coverage  preferred_skill_coverage  negated_skill_count  learning_skill_count  conflicting_skill_count  skill_evidence_gap  experience_years_required  resume_experience_years  experience_years_gap  critical_requirement_count  critical_requirement_coverage
+count                  24.0000                  24.0000                   24.0000              24.0000                  24.0                     24.0             24.0000                    24.0000                  24.0000               24.0000                        24.0                        24.0000
+mean                    0.6091                   0.7194                    0.2500               0.2917                   0.0                      0.0              0.1103                     1.7500                   1.6946                0.6388                         1.0                         0.5062
+std                     0.3331                   0.3154                    0.4423               0.5500                   0.0                      0.0              0.1472                     0.4423                   1.4070                0.8841                         0.0                         0.4521
+min                     0.0000                   0.0000                    0.0000               0.0000                   0.0                      0.0              0.0000                     1.0000                   0.0000                0.0000                         1.0                         0.0000
+25%                     0.3667                   0.5000                    0.0000               0.0000                   0.0                      0.0              0.0000                     1.7500                   0.0000                0.0000                         1.0                         0.0000
+50%                     0.6734                   0.8000                    0.0000               0.0000                   0.0                      0.0              0.0938                     2.0000                   2.0000                0.0000                         1.0                         0.4000
+75%                     0.8575                   1.0000                    0.2500               0.2500                   0.0                      0.0              0.1500                     2.0000                   3.0000                1.4975                         1.0                         1.0000
+max                     1.0000                   1.0000                    1.0000               2.0000                   0.0                      0.0              0.6000                     2.0000                   4.0000                2.0000                         1.0                         1.0000
+
+Correlation with ordered class label:
+weighted_skill_coverage          0.8694
+required_skill_coverage          0.8265
+preferred_skill_coverage         0.4714
+negated_skill_count             -0.3791
+learning_skill_count                NaN
+conflicting_skill_count             NaN
+skill_evidence_gap              -0.1965
+experience_years_required        0.0000
+resume_experience_years          0.4446
+experience_years_gap            -0.4127
+critical_requirement_count          NaN
+critical_requirement_coverage    0.6803

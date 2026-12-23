@@ -1,3 +1,4 @@
+
 import re
 
 from app.services.negation_aware_extractor import (
@@ -57,7 +58,12 @@ EXPERIENCE_PATTERNS = {
         r"worked\s+(?:professionally|full[- ]time)|"
         r"full[- ]time\s+(?:experience|engineer|developer)|"
         r"\d+\+?\s+years?\s+of\s+"
-        r"(?:professional|industry|commercial)\s+experience"
+        r"(?:professional|industry|commercial)\s+experience|"
+        r"(?:over|more\s+than|approximately|about)\s+"
+        r"\d+\+?\s+years?\s+of\s+"
+        r"(?:professional|industry|commercial)?\s*experience|"
+        r"\d+\+?\s+years?\s+"
+        r"(?:of\s+)?(?:hands[- ]on\s+)?experience"
         r")\b",
         re.IGNORECASE,
     ),
@@ -102,6 +108,34 @@ def find_experience_cues(clause, skill_mentions):
     return sorted(cues, key=lambda item: (item[1], item[0]))
 
 
+def get_applicable_cues(clause, start, cues):
+    preceding_cues = [
+        cue for cue in cues
+        if cue[1] <= start
+    ]
+
+    if not preceding_cues:
+        return []
+
+    resets = list(
+        EXPERIENCE_SCOPE_RESET.finditer(
+            clause,
+            0,
+            start,
+        )
+    )
+
+    if not resets:
+        return preceding_cues
+
+    last_reset_end = resets[-1].end()
+
+    return [
+        cue for cue in preceding_cues
+        if cue[0] >= last_reset_end
+    ]
+
+
 def classify_experience(
     clause,
     start,
@@ -119,37 +153,27 @@ def classify_experience(
     if status == "negated":
         return "negated"
 
-    preceding_cues = [
-        cue for cue in cues
-        if cue[1] <= start
-    ]
-
-    if not preceding_cues:
-        if status == "ambiguous":
-            return "learning"
-
-        return "mentioned"
-
-    cue_start, cue_end, level = preceding_cues[-1]
-
-    resets = list(
-        EXPERIENCE_SCOPE_RESET.finditer(
-            clause,
-            cue_end,
-            start,
-        )
+    applicable_cues = get_applicable_cues(
+        clause,
+        start,
+        cues,
     )
 
-    if resets:
+    if not applicable_cues:
         if status == "ambiguous":
             return "learning"
 
         return "mentioned"
 
-    if status == "ambiguous" and level != "learning":
+    selected_level = max(
+        (cue[2] for cue in applicable_cues),
+        key=lambda level: EXPERIENCE_WEIGHTS[level],
+    )
+
+    if status == "ambiguous" and selected_level != "learning":
         return "learning"
 
-    return level
+    return selected_level
 
 
 def extract_experience_aware_skills(text):
@@ -181,15 +205,13 @@ def extract_experience_aware_skills(text):
                 cues,
             )
 
-            if skill not in skill_levels:
-                skill_levels[skill] = set()
-
-            skill_levels[skill].add(level)
+            skill_levels.setdefault(skill, set()).add(level)
 
     results = {}
 
     for skill, levels in sorted(skill_levels.items()):
         positive_levels = levels - {"negated"}
+
         conflicting = bool(
             "negated" in levels and positive_levels
         )

@@ -1,14 +1,15 @@
+
 import re
 
 from app.services.skill_extractor import SKILL_PATTERNS
 
 
 CLAUSE_SPLIT_PATTERN = re.compile(
-    r"(?<=[.!?])\s+|[;\n]+|\b(?:but|however|whereas|although|yet)\b",
+    r"(?<=[.!?])\s+|[;]+|(?<![,/&])\r?\n|\b(?:but|however|whereas|although|yet)\b",
     re.IGNORECASE
 )
 
-NEGATION_PATTERN = re.compile(
+NEGATION_PREFIX_PATTERN = re.compile(
     r"\b(?:"
     r"no\s+(?:(?:prior|professional|practical|hands[- ]on)\s+)?"
     r"(?:experience|knowledge|skills?|familiarity|exposure|expertise)"
@@ -18,7 +19,7 @@ NEGATION_PATTERN = re.compile(
     r"have|learned|trained|proficient|skilled)"
     r"|"
     r"never\s+(?:(?:previously|personally|really|ever)\s+)*"
-    r"(?:used?|worked|learned|studied|trained|developed)"
+    r"(?:used?|worked|learned|studied|trained|developed|deployed)"
     r"|"
     r"(?:haven't|hasn't|hadn't|don't|doesn't|didn't|"
     r"isn't|aren't|wasn't|weren't)\s+"
@@ -32,17 +33,34 @@ NEGATION_PATTERN = re.compile(
     re.IGNORECASE
 )
 
+DIRECT_NEGATION_PREFIX_PATTERN = re.compile(
+    r"\b(?:no|without)\s*$",
+    re.IGNORECASE
+)
+
+DIRECT_NEGATION_SUFFIX_PATTERN = re.compile(
+    r"^\s*(?:experience|knowledge|skills?|familiarity|exposure|expertise)\b",
+    re.IGNORECASE
+)
+
+NEGATION_SUFFIX_PATTERN = re.compile(
+    r"^\s*(?::|-|=)?\s*"
+    r"(?:(?:is|was)\s+)?"
+    r"(?:not\s+(?:used|known|learned|experienced|familiar|"
+    r"available|a\s+skill)"
+    r"|no\s+experience|none)\b",
+    re.IGNORECASE
+)
+
 LEARNING_PATTERN = re.compile(
     r"\b(?:"
-    r"currently\s+learning"
-    r"|learning"
-    r"|studying"
-    r"|plan(?:ning)?\s+to\s+learn"
-    r"|want\s+to\s+learn"
-    r"|interested\s+in\s+learning"
-    r"|beginner\s+(?:in|with|at)"
-    r"|limited\s+experience"
-    r"|basic\s+knowledge"
+    r"currently\s+learning|learning|studying|"
+    r"plan(?:ning)?\s+to\s+learn|"
+    r"want\s+to\s+learn|"
+    r"interested\s+in\s+learning|"
+    r"beginner\s+(?:in|with|at)|"
+    r"limited\s+experience|"
+    r"basic\s+knowledge"
     r")\b",
     re.IGNORECASE
 )
@@ -55,15 +73,6 @@ POSITIVE_RESET_PATTERN = re.compile(
     r"(?:and|also)\s+(?:have|know|use|used|built|developed|"
     r"implemented|possess)"
     r")\b",
-    re.IGNORECASE
-)
-
-NEGATION_SUFFIX_PATTERN = re.compile(
-    r"^\s*(?::|-|=)?\s*"
-    r"(?:(?:is|was)\s+)?"
-    r"(?:not\s+(?:used|known|learned|experienced|familiar|"
-    r"available|a\s+skill)"
-    r"|no\s+experience|none)\b",
     re.IGNORECASE
 )
 
@@ -96,7 +105,10 @@ def find_skill_mentions(clause):
                     (skill, match.start(), match.end())
                 )
 
-    return sorted(mentions, key=lambda item: (item[1], item[2]))
+    return sorted(
+        mentions,
+        key=lambda item: (item[1], item[2])
+    )
 
 
 def overlaps_skill(match, skill_mentions):
@@ -110,7 +122,27 @@ def classify_mention(clause, start, end, skill_mentions):
     prefix = clause[:start]
     suffix = clause[end:]
 
-    negation_matches = list(NEGATION_PATTERN.finditer(prefix))
+    negative_prefix = NEGATION_PREFIX_PATTERN.search(prefix)
+
+    direct_negative_prefix = (
+        DIRECT_NEGATION_PREFIX_PATTERN.search(prefix)
+    )
+
+    direct_negative_suffix = (
+        DIRECT_NEGATION_SUFFIX_PATTERN.search(suffix)
+    )
+
+    negative_suffix = NEGATION_SUFFIX_PATTERN.search(suffix)
+
+    if (
+        negative_prefix
+        or negative_suffix
+        or (
+            direct_negative_prefix
+            and direct_negative_suffix
+        )
+    ):
+        return "negated"
 
     learning_matches = [
         match
@@ -120,11 +152,6 @@ def classify_mention(clause, start, end, skill_mentions):
 
     positive_matches = list(
         POSITIVE_RESET_PATTERN.finditer(prefix)
-    )
-
-    last_negative = (
-        negation_matches[-1].end()
-        if negation_matches else -1
     )
 
     last_learning = (
@@ -137,13 +164,7 @@ def classify_mention(clause, start, end, skill_mentions):
         if positive_matches else -1
     )
 
-    if NEGATION_SUFFIX_PATTERN.search(suffix):
-        return "negated"
-
-    if last_negative > max(last_positive, last_learning):
-        return "negated"
-
-    if last_learning > max(last_positive, last_negative):
+    if last_learning > last_positive:
         return "ambiguous"
 
     return "present"
@@ -181,10 +202,7 @@ def extract_negation_aware_skills(text):
                 skill_mentions
             )
 
-            if skill not in skill_statuses:
-                skill_statuses[skill] = set()
-
-            skill_statuses[skill].add(status)
+            skill_statuses.setdefault(skill, set()).add(status)
 
     for skill, statuses in skill_statuses.items():
         if "present" in statuses and "negated" in statuses:

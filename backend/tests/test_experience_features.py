@@ -26,7 +26,7 @@ def test_expected_feature_values():
     assert features["negated_skill_count"] == 1
     assert features["learning_skill_count"] == 1
     assert features["conflicting_skill_count"] == 0
-    assert features["experience_gap"] == 0.25
+    assert features["skill_evidence_gap"] == 0.25
 
 
 def test_empty_inputs():
@@ -42,7 +42,7 @@ def test_missing_skills():
     )
 
     assert features["weighted_skill_coverage"] == 0
-    assert features["experience_gap"] == 0
+    assert features["skill_evidence_gap"] == 0
 
 
 def test_professional_experience():
@@ -52,7 +52,7 @@ def test_professional_experience():
     )
 
     assert features["weighted_skill_coverage"] == 1
-    assert features["experience_gap"] == 0
+    assert features["skill_evidence_gap"] == 0
 
 
 def test_negated_experience():
@@ -82,6 +82,8 @@ def test_feature_names():
     )
 
     assert list(features.keys()) == EXPERIENCE_FEATURES
+    assert "skill_evidence_gap" in features
+    assert "experience_gap" not in features
 
 
 @pytest.mark.parametrize(
@@ -98,7 +100,49 @@ def test_feature_ranges(resume, job):
     features = extract_experience_features(resume, job)
 
     assert 0 <= features["weighted_skill_coverage"] <= 1
-    assert 0 <= features["experience_gap"] <= 1
+    assert 0 <= features["skill_evidence_gap"] <= 1
+    assert 0 <= features["critical_requirement_coverage"] <= 1
     assert features["negated_skill_count"] >= 0
     assert features["learning_skill_count"] >= 0
     assert features["conflicting_skill_count"] >= 0
+
+
+def test_negated_critical_requirement_gets_zero_coverage():
+    features = extract_experience_features(
+        "I have no experience with REST APIs.",
+        "REST API development is critical.",
+    )
+
+    assert features["critical_requirement_count"] == 1
+    assert features["critical_requirement_coverage"] == 0.0
+    assert features["negated_skill_count"] == 1
+
+
+def test_professional_critical_requirement_gets_full_coverage():
+    features = extract_experience_features(
+        "I have professional experience building REST APIs.",
+        "REST API development is critical.",
+    )
+
+    assert features["critical_requirement_count"] == 1
+    assert features["critical_requirement_coverage"] == 1.0
+
+
+def test_missing_critical_requirement_gets_zero_coverage():
+    features = extract_experience_features(
+        "I have professional experience with Python.",
+        "Model deployment is critical.",
+    )
+
+    assert features["critical_requirement_count"] == 1
+    assert features["critical_requirement_coverage"] == 0.0
+
+
+def test_learning_critical_requirement_uses_learning_weight():
+    features = extract_experience_features(
+        "I am learning model deployment.",
+        "Model deployment is critical.",
+    )
+
+    assert features["critical_requirement_coverage"] == 0.2
+    assert features["learning_skill_count"] == 1
